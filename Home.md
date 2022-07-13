@@ -18,11 +18,14 @@ This [ResNetMini](https://github.com/beiyuouo/hcaptcha-model-factory/blob/main/s
 
 ## File structure
 
-In progressing...
+> In progressing...
 
 ## Model
 
-In progressing...
+- ResNetMini
+  - size: 295 KB
+  - params: TBD
+  - structure: TBD
 
 ## Usage
 
@@ -41,6 +44,10 @@ cd hcaptcha-model-factory
 pip install -r requirements.txt
 cd src
 ```
+
+### Configuration
+
+When a new task comes, you need to modify the `task_name` varible in `config.py`. You may need to tune the parameters in `training setting` section.
 
 ### Label data
 
@@ -68,7 +75,7 @@ python main.py --mode val
 
 ### Test
 
-In progressing...
+> In progressing...
 
 ### Full workflow
 
