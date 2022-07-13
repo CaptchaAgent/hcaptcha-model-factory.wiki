@@ -6,7 +6,15 @@ If this project is hopeful for you, please leave a :star:star~!
 
 ## Introduction and motivation
 
-In progressing...
+Image recognazation as a most common captcha category was provided by many captcha service like hCaptcha and reCaptcha. But it's can easyly be solved by deep learning. Collect and label data is the only thing you need to do.
+
+Any image recognazation task can be regarded as a binary classification task for now. You just need to decide to "click" or "not click", "true" or "false".
+
+So, this project is as a pluggable module in [hcaptcha-challenger](https://github.com/QIN2DIM/hcaptcha-challenger), which can quick iteration and update. When a new challenge comes, just train a simple resnet model for it is enough.
+
+This [ResNetMini](https://github.com/beiyuouo/hcaptcha-model-factory/blob/main/src/nn/resnet_mini.py) model is only `295KB` for onnx format. But I don't know how big the hCaptcha generation model is, haha!
+
+> Make AI great again!
 
 ## File structure
 
@@ -39,6 +47,8 @@ cd src
 > I think you do not need a label tool for this task... Just drag to the corresponding label folder is enough. It's simple, right?
 
 ### Split data
+
+Place your labeled data in `data\[task]\origin\[yes|bad]`. It will be divied automatically.
 
 ```bash
 python main.py --split
