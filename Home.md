@@ -30,6 +30,7 @@ Run following command.
 ```bash
 git clone https://github.com/beiyuouo/hcaptcha-model-factory.git
 cd hcaptcha-model-factory
+pip install -r requirements.txt
 cd src
 ```
 
