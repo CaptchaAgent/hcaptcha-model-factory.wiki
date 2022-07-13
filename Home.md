@@ -1,5 +1,7 @@
 Welcome to the hcaptcha-model-factory wiki!
 
+This project is about 🏗 hCAPTCHA binary classification model factory.
+
 If this project is hopeful for you, please leave a :star:star~!
 
 ## Introduction and motivation
@@ -16,8 +18,10 @@ In progressing...
 
 ## Usage
 
-Python version: Python 3.7+
-System: Windows/Linux/Mac (It supports all system which can install PyTorch, but I just test it on Windows. Hope you know, and Welcome a pr!)
+Library: Python 3.7+, PyTorch>=1.8.1 [Optional: CUDA>=10.2]
+
+System: Windows/Linux/Mac
+> (It supports all system which can install PyTorch, but I just test it on Windows. Hope you know, and Welcome a pr!)
 
 ### Preparing
 
