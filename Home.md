@@ -51,7 +51,7 @@ When a new task comes, you need to modify the `task_name` varible in `config.py`
 
 ### Label data
 
-> I think you do not need a label tool for this task... Just drag to the corresponding label folder is enough. It's simple, right?
+> I think you do not need a label tool for this task... Just drag to the corresponding label folder is enough. It's easy, right?
 
 ### Split data
 
