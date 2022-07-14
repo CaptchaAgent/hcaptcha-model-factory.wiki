@@ -24,8 +24,8 @@ This [ResNetMini](https://github.com/beiyuouo/hcaptcha-model-factory/blob/main/s
 
 - ResNetMini
   - size: 295 KB
-  - params: TBD
-  - structure: TBD
+  - params: 75154 trainable parameters
+  - structure: conv - bn - relu - conv - bn - conv - bn - relu
 
 ## Usage
 
