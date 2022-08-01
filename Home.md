@@ -51,7 +51,7 @@ When a new task comes, you need to modify the `task_name` varible in `config.py`
 
 ### Label data
 
-> I think you do not need a label tool for this task... Just drag and drop the picture to the corresponding label folder is enough. It's easy, right?
+> I think you do not need a label tool for this task... Just drag and drop the pictures to the corresponding label folder is enough. It's easy, right?
 
 ### Split data
 
