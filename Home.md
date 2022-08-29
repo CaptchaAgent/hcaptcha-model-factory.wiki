@@ -22,7 +22,7 @@ This [ResNetMini](https://github.com/beiyuouo/hcaptcha-model-factory/blob/main/s
 hcaptcha-model-factory
  ├── data
  │   └── smiling_dog
- │       ├── origin
+ │       ├── origin (`yes` means `true`, `bad` means `false`)
  │       │   ├── bad (You need to place the images which not contain a smiling dog at here)
  │       │   └── yes (You need to place the images which contain a smiling dog at here)
  │       ├── test
@@ -89,7 +89,7 @@ cd src
 2. create a new folder in `/data/smiling_dog/` named `origin`.
 3. create two folders in `/data/smiling_dog/origin/` named `yes` and `bad`.
 4. put your images which contain a smiling dog in `/data/smiling_dog/origin/yes` and which not contain a smiling dog in `/data/smiling_dog/origin/bad`.
-5. change the `task_name` varible in `/src/config.py` to your task name. It should be `smiling_dog` here.
+5. change the `task_name` varible in `/src/config.py` to your task name. It should be `smiling_dog` here. (`yes` means `true`, `bad` means `false`)
 5. run the following command, and model named `smiling_dog` will be saved in `/model/smiling_dog.onnx`.
 
 ```bash
