@@ -16,9 +16,47 @@ This [ResNetMini](https://github.com/beiyuouo/hcaptcha-model-factory/blob/main/s
 
 > Make AI great again!
 
-## File structure
+## Project structure
 
-> In progressing...
+```
+hcaptcha-model-factory
+ ├── data
+ │   └── smiling_dog
+ │       ├── origin
+ │       │   ├── bad (You need to place the images which not contain a smiling dog at here)
+ │       │   └── yes (You need to place the images which contain a smiling dog at here)
+ │       ├── test
+ │       │   ├── 0 (auto generated)
+ │       │   └── 1 (auto generated)
+ │       ├── train
+ │       │   ├── 0 (auto generated)
+ │       │   └── 1 (auto generated)
+ │       └── val
+ │           ├── 0 (auto generated)
+ │           └── 1 (auto generated)
+ ├── LICENSE
+ ├── model (After the training, your model will be stored here)
+ │   ├── smiling_dog.onnx
+ │   ├── smiling_dog.pth
+ │   ├── smiling_dog_100.pth
+ │   └── smiling_dog_200.pth
+ ├── README.md
+ ├── requirements.txt
+ └── src
+     ├── config.py
+     ├── filter
+     │   └── __init__.py
+     ├── label.py
+     ├── losses
+     │   ├── focal_loss.py
+     │   └── __init__.py
+     ├── main.py
+     ├── nn
+     │   ├── resnet_mini.py
+     │   └── __init__.py
+     ├── run.bat
+     └── test_cv2.py
+```
 
 ## Model
 
