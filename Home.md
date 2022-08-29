@@ -83,9 +83,20 @@ pip install -r requirements.txt
 cd src
 ```
 
-### Configuration
+### Full workflow to add a new challenge
 
-When a new task comes, you need to modify the `task_name` varible in `config.py`. You may need to tune the parameters in `training setting` section.
+1. create a new folder in `/data/` named `task_name`, e.g. `smiling_dog`.
+2. create a new folder in `/data/smiling_dog/` named `origin`.
+3. create two folders in `/data/smiling_dog/origin/` named `yes` and `bad`.
+4. put your images which contain a smiling dog in `/data/smiling_dog/origin/yes` and which not contain a smiling dog in `/data/smiling_dog/origin/bad`.
+5. change the `task_name` varible in `/src/config.py` to your task name. It should be `smiling_dog` here.
+5. run the following command, and model named `smiling_dog` will be saved in `/model/smiling_dog.onnx`.
+
+```bash
+python main.py --split --mode trainval
+```
+
+## One step usage
 
 ### Label data
 
@@ -93,7 +104,7 @@ When a new task comes, you need to modify the `task_name` varible in `config.py`
 
 ### Split data
 
-Place your labeled data in `data\[task]\origin\[yes|bad]`. It will be divied automatically.
+Place your labeled data in `/data/[task_name]/origin/[yes|bad]`. It will be divied automatically to train and val set.
 
 ```bash
 python main.py --split
@@ -115,9 +126,4 @@ python main.py --mode val
 
 > In progressing...
 
-### Full workflow
-
-```bash
-python main.py --split --mode trainval
-```
 
