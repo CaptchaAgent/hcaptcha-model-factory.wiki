@@ -12,6 +12,18 @@ python scaffold.py trainval --task=[labelName]
 
 ```
 
+samples:
+
+```bash
+python scaffold.py trainval --task dog
+python scaffold.py trainval --task=smiling_dog
+python scaffold.py trainval --task="cat-shaped cookie"
+
+```
+The `" "`, `","` and `"-"` characters are automatically replaced with `"_"`. 
+
+- `"cat-shaped cookie" => "cat_shaped_cookie"`.
+- `"cat with large, rounded head"` => `"cat_with_large_rounded_head"`
 ## Train
 
 ```bash
