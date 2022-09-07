@@ -12,7 +12,7 @@ python scaffold.py trainval --task=[labelName]
 
 ```
 
-samples:
+You must use quotation marks when the '--task' argument contains Spaces.
 
 ```bash
 python scaffold.py trainval --task dog
