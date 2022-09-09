@@ -108,7 +108,7 @@ Place your labeled data in `/data/[task_name]/origin/[yes|bad]`. It will be divi
 
 ## Train and Val
 
-ps: `scaffold.py` is the name of scaffoldFile. After the branch merge, the entry will be moved to `main.py`.
+ps: `main.py` is the name of scaffoldFile. After the branch merge, the entry will be moved to `main.py`.
 
 ```bash
 # hcaptcha-model-factory/src
