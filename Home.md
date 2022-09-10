@@ -12,7 +12,7 @@ Any image recognazation task can be regarded as a binary classification task for
 
 So, this project is as a pluggable module in [hcaptcha-challenger](https://github.com/QIN2DIM/hcaptcha-challenger), which can quick iteration and update. When a new challenge comes, just train a simple resnet model for it is enough.
 
-This [ResNetMini](https://github.com/beiyuouo/hcaptcha-model-factory/blob/main/src/nn/resnet_mini.py) model is only `295KB` for onnx format. But I don't know how big the hCaptcha generation model is, haha!
+This [ResNetMini](https://github.com/beiyuouo/hcaptcha-model-factory/blob/main/src/components/nn/resnet_mini.py) model is only `295KB` for onnx format. But I don't know how big the hCaptcha generation model is, haha!
 
 > Make AI great again!
 
@@ -22,40 +22,22 @@ This [ResNetMini](https://github.com/beiyuouo/hcaptcha-model-factory/blob/main/s
 hcaptcha-model-factory
  ├── data
  │   └── smiling_dog
- │       ├── origin (`yes` means `true`, `bad` means `false`)
- │       │   ├── bad (You need to place the images which not contain a smiling dog at here)
- │       │   └── yes (You need to place the images which contain a smiling dog at here)
- │       ├── test
- │       │   ├── 0 (auto generated)
- │       │   └── 1 (auto generated)
- │       ├── train
- │       │   ├── 0 (auto generated)
- │       │   └── 1 (auto generated)
- │       └── val
- │           ├── 0 (auto generated)
- │           └── 1 (auto generated)
+ │       ├── unlabel (If you use auto label tools, you need to place all images at here)
+ │       ├── bad (You need to place the images which not contain a smiling dog at here)
+ │       ├── yes (You need to place the images which contain a smiling dog at here)
+ │       ├── all.yaml (auto generated)
+ │       ├── train.yaml (auto generated)
+ │       ├── val.yaml (auto generated)
+ │       └── test.yaml (auto generated)
  ├── LICENSE
  ├── model (After the training, your model will be stored here)
- │   ├── smiling_dog.onnx
- │   ├── smiling_dog.pth
- │   ├── smiling_dog_100.pth
- │   └── smiling_dog_200.pth
+ │    └── smiling_dog
+ │        ├── smiling_dog.pth
+ │        ├── smiling_dog_100.pth
+ │        └── smiling_dog_200.pth
  ├── README.md
  ├── requirements.txt
  └── src
-     ├── config.py
-     ├── filter
-     │   └── __init__.py
-     ├── label.py
-     ├── losses
-     │   ├── focal_loss.py
-     │   └── __init__.py
-     ├── main.py
-     ├── nn
-     │   ├── resnet_mini.py
-     │   └── __init__.py
-     ├── run.bat
-     └── test_cv2.py
 ```
 
 ## Model
@@ -67,10 +49,10 @@ hcaptcha-model-factory
 
 ## Usage
 
-Library: Python 3.7+, PyTorch>=1.8.1 [Optional: CUDA>=10.2]
+Recommended environment: Python 3.8, PyTorch==1.8.2 [Optional: CUDA>=10.2]
 
 System: Windows/Linux/Mac
-> (It supports all system which can install PyTorch, but I just test it on Windows. Hope you know, and Welcome a pr!)
+> (It supports all system which can install PyTorch, but I just test it on Windows. Hoping you know, and Welcome a pr!)
 
 ### Preparing
 
@@ -85,30 +67,25 @@ cd src
 
 ### Full workflow to add a new challenge
 
-1. create a new folder in `/data/` named `task_name`, e.g. `smiling_dog`.
-2. create a new folder in `/data/smiling_dog/` named `origin`.
-3. create two folders in `/data/smiling_dog/origin/` named `yes` and `bad`.
-4. put your images which contain a smiling dog in `/data/smiling_dog/origin/yes` and which not contain a smiling dog in `/data/smiling_dog/origin/bad`.
-5. change the `task_name` varible in `/src/config.py` to your task name. It should be `smiling_dog` here. (`yes` means `true`, `bad` means `false`)
-5. run the following command, and model named `smiling_dog` will be saved in `/model/smiling_dog.onnx`.
-
+Use this command to start a new challenge, and follow the prompt.
 ```bash
-python main.py --split --mode trainval
+python main.py new
+prompt[en] -> Please click each image containing a smiling dog
+auto_label? [y/n] -> y
+# place the image in opened window
+# press any key to continue
+# after auto label you need to check and correct them.
+start to train now? [y/n] -> y
+# your model is generated in model folder.
 ```
 
 ## One step usage
 
-### Label data
-
-> I think you do not need a label tool for this task... Just drag and drop the pictures to the corresponding label folder is enough. It's easy, right?
-
-## Split data
-
-Place your labeled data in `/data/[task_name]/origin/[yes|bad]`. It will be divied automatically to train and val set.
+### Auto Label
 
 ## Train and Val
 
-ps: `main.py` is the name of scaffoldFile. After the branch merge, the entry will be moved to `main.py`.
+ps: `main.py` is the name of scaffold File. After the `v0.1.x`, the entry will be moved to `main.py`.
 
 ```bash
 # hcaptcha-model-factory/src
