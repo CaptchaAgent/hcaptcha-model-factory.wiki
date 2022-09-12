@@ -132,4 +132,8 @@ python main.py val --task=[labelName]
 
 ### Test
 
-> In progressing...
+```bash
+# hcaptcha-model-factory/src
+python main.py test_onnx --task=[labelName] (optional)--flag=["all" | "train" | "val" | "test"]
+
+```
