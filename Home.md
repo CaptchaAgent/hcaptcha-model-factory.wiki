@@ -71,11 +71,20 @@ Use this command to start a new challenge, and follow the prompt.
 ```bash
 python main.py new
 prompt[en] -> Please click each image containing a smiling dog
-auto_label? [y/n] -> y
-# place the image in opened window
-# press any key to continue
+2022-09-12 19:17:08 | DEBUG - Diagnose task | task_name=smiling_dog
+Use AI to automatically label datasets? {'y', 'n'} --> y
+please put all the images in the `unlabel` folder and press any key to continue...
+2022-09-12 19:17:55 | INFO - Found 1166 images in hcaptcha-model-factory\data\smiling_dog\unlabel
 # after auto label you need to check and correct them.
-start to train now? [y/n] -> y
+2022-09-12 19:18:20 | INFO - Embeddings extracted
+2022-09-12 19:18:20 | INFO - PCA..., shape of embs: (1166, 512)
+2022-09-12 19:18:20 | INFO - PCA done, shape of embs: (1166, 128)
+2022-09-12 19:18:20 | DEBUG - Clustering...
+2022-09-12 19:18:20 | DEBUG - Clustering done
+2022-09-12 19:18:20 | INFO - Saving labels...
+2022-09-12 19:18:22 | DEBUG - Labels saved
+2022-09-12 19:18:22 | SUCCESS - Auto labeling completed
+Start automatic training? {'y', 'n'} --> y
 # your model is generated in model folder.
 ```
 
